@@ -1,0 +1,41 @@
+export function Footer() {
+  return (
+    <footer className="bg-surface border-t border-line py-14">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-line">
+          <div className="space-y-2 max-w-sm">
+            <a href="#top" className="text-lg font-bold tracking-tight text-ink">
+              Indexing Intelligence
+            </a>
+            <p className="text-sm text-ink-secondary leading-relaxed">
+              Bulk Google index verification powered by the read-only Search Console URL Inspection API and XML sitemap parsing.
+            </p>
+          </div>
+
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-3 text-sm font-medium text-ink-secondary">
+            <a href="#checker" className="hover:text-ink transition-colors whitespace-nowrap">
+              Checker
+            </a>
+            <a href="#use-cases" className="hover:text-ink transition-colors whitespace-nowrap">
+              Use Cases
+            </a>
+            <a href="#how-it-works" className="hover:text-ink transition-colors whitespace-nowrap">
+              How It Works
+            </a>
+            <a href="#features" className="hover:text-ink transition-colors whitespace-nowrap">
+              Features
+            </a>
+            <a href="#faq" className="hover:text-ink transition-colors whitespace-nowrap">
+              FAQ
+            </a>
+          </nav>
+        </div>
+
+        <div className="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-ink-muted">
+          <p>© 2026 Indexing Intelligence. All rights reserved.</p>
+          <p>Read-only Google Search Console integration</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
