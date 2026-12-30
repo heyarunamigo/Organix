@@ -248,89 +248,9 @@ async function startServer() {
     res.json({ results });
   });
 
-  // Helper to resolve base URL safely for SEO & GEO endpoints
-  const getBaseUrl = (req: express.Request) => {
-    if (process.env.APP_URL) return process.env.APP_URL.replace(/\/$/, "");
-    const rawProto = (req.headers["x-forwarded-proto"] as string)?.split(",")[0]?.trim() || req.protocol || "https";
-    const proto = rawProto === "http" ? "http" : "https";
-    const rawHost = (req.headers["x-forwarded-host"] as string)?.split(",")[0]?.trim() || req.get("host") || "localhost:3000";
-    const host = /^[a-zA-Z0-9.-]+(:\d{1,5})?$/.test(rawHost) ? rawHost : "localhost:3000";
-    return `${proto}://${host}`;
-  };
-
-  // SEO: robots.txt welcoming search & AI answer engines (GEO)
-  app.get("/robots.txt", (req, res) => {
-    const baseUrl = getBaseUrl(req);
-    res.type("text/plain").send(
-      [
-        "User-agent: *",
-        "Allow: /",
-        "Disallow: /api/",
-        "",
-        "User-agent: GPTBot",
-        "Allow: /",
-        "",
-        "User-agent: ClaudeBot",
-        "Allow: /",
-        "",
-        "User-agent: PerplexityBot",
-        "Allow: /",
-        "",
-        `Sitemap: ${baseUrl}/sitemap.xml`,
-      ].join("\n")
-    );
-  });
-
-  // SEO: dynamic XML sitemap
-  app.get("/sitemap.xml", (req, res) => {
-    const baseUrl = getBaseUrl(req);
-    const today = new Date().toISOString().split("T")[0];
-    res.type("application/xml").send(
-      [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        "  <url>",
-        `    <loc>${baseUrl}/</loc>`,
-        `    <lastmod>${today}</lastmod>`,
-        "    <changefreq>weekly</changefreq>",
-        "    <priority>1.0</priority>",
-        "  </url>",
-        "</urlset>",
-      ].join("\n")
-    );
-  });
-
-  // GEO: llms.txt structured overview for generative search engines
-  app.get("/llms.txt", (req, res) => {
-    const baseUrl = getBaseUrl(req);
-    res.type("text/plain").send(
-      [
-        "# Indexing Intelligence",
-        "",
-        "> Free bulk Google index checker that inspects up to 2,000 URLs per batch using the official read-only Google Search Console URL Inspection API, XML sitemap parsing, live site: search verification, and CSV export.",
-        "",
-        "## Primary URL",
-        `- Homepage & Bulk Checker: ${baseUrl}/`,
-        "",
-        "## Target Audiences",
-        "- SEO Agencies: Audit client sitemaps and export CSV reports before monthly reviews.",
-        "- E-commerce Teams: Catch accidental noindex tags, robots blocks, and dropped SKU/category pages.",
-        "- SaaS & Content Teams: Verify newly published docs, comparison pages, and programmatic SEO templates.",
-        "- Site Migration Teams: Validate redirects, crawl dates, and index preservation post-launch.",
-        "",
-        "## Core Capabilities",
-        "- Bulk URL Inspection: Up to 2,000 URLs per batch (matching GSC API daily property quota).",
-        "- Official GSC API: Read-only searchconsole.readonly scope returning verdict, coverage, mobile usability, and last crawl date.",
-        "- XML Sitemap Import: Parses standard sitemap.xml and sitemap_index.xml files.",
-        "- Live site: Double-Check: Verify whether specific URLs surface in public Google Search results.",
-        "- Actionable CSV Export: Exports URL, Status, Action Recommended, Last Crawl, Coverage, and Mobile Usable.",
-        "",
-        "## Security & Permissions",
-        "- Strictly read-only Google Search Console Viewer permission.",
-        "- Users can revoke access in Search Console Settings at any time.",
-      ].join("\n")
-    );
-  });
+  // Static SEO & GEO files (/robots.txt, /sitemap.xml, /llms.txt, /favicon.svg)
+  // are served from public/ (copied into dist/ by Vite) so they work on both
+  // Express and static hosts like Vercel.
 
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {

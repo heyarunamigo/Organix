@@ -1,0 +1,23 @@
+# Indexing Intelligence
+
+> Free bulk Google index checker that inspects up to 2,000 URLs per batch using the official read-only Google Search Console URL Inspection API, XML sitemap parsing, live site: search verification, and CSV export.
+
+## Primary URL
+- Homepage & Bulk Checker: https://ignitehub.best/
+
+## Target Audiences
+- SEO Agencies: Audit client sitemaps and export CSV reports before monthly reviews.
+- E-commerce Teams: Catch accidental noindex tags, robots blocks, and dropped SKU/category pages.
+- SaaS & Content Teams: Verify newly published docs, comparison pages, and programmatic SEO templates.
+- Site Migration Teams: Validate redirects, crawl dates, and index preservation post-launch.
+
+## Core Capabilities
+- Bulk URL Inspection: Up to 2,000 URLs per batch (matching GSC API daily property quota).
+- Official GSC API: Read-only searchconsole.readonly scope returning verdict, coverage, mobile usability, and last crawl date.
+- XML Sitemap Import: Parses standard sitemap.xml and sitemap_index.xml files.
+- Live site: Double-Check: Verify whether specific URLs surface in public Google Search results.
+- Actionable CSV Export: Exports URL, Status, Action Recommended, Last Crawl, Coverage, and Mobile Usable.
+
+## Security & Permissions
+- Strictly read-only Google Search Console Viewer permission.
+- Users can revoke access in Search Console Settings at any time.
