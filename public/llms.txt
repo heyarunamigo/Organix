@@ -2,8 +2,15 @@
 
 > Free bulk Google index checker that inspects up to 2,000 URLs per batch using the official read-only Google Search Console URL Inspection API, XML sitemap parsing, live site: search verification, and CSV export.
 
-## Primary URL
+## Primary URLs
 - Homepage & Bulk Checker: https://ignitehub.best/
+- Customer Reviews: https://ignitehub.best/customer-reviews/
+- Blog: https://ignitehub.best/blog/
+
+## Guides & Articles
+- How to Fix “Crawled – Currently Not Indexed” at Scale: https://ignitehub.best/blog/fix-crawled-currently-not-indexed/
+- XML Sitemap Audit Checklist for Agencies and E-commerce Teams: https://ignitehub.best/blog/xml-sitemap-audit-checklist/
+- SEO + GEO Checklist: Preparing Your Site for Google and AI Search: https://ignitehub.best/blog/geo-seo-llms-txt-guide/
 
 ## Target Audiences
 - SEO Agencies: Audit client sitemaps and export CSV reports before monthly reviews.

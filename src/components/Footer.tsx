@@ -1,10 +1,39 @@
-export function Footer() {
+import { MouseEvent } from 'react';
+
+interface FooterProps {
+  onNavigate: (path: string, hash?: string) => void;
+}
+
+const FOOTER_LINKS = [
+  { label: 'Checker', path: '/', hash: '#checker' },
+  { label: 'Use Cases', path: '/', hash: '#use-cases' },
+  { label: 'How It Works', path: '/', hash: '#how-it-works' },
+  { label: 'Features', path: '/', hash: '#features' },
+  { label: 'Customer Reviews', path: '/customer-reviews/' },
+  { label: 'Blog', path: '/blog/' },
+  { label: 'FAQ', path: '/', hash: '#faq' },
+];
+
+export function Footer({ onNavigate }: FooterProps) {
+  const handleClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    path: string,
+    hash?: string
+  ) => {
+    event.preventDefault();
+    onNavigate(path, hash);
+  };
+
   return (
     <footer className="bg-surface border-t border-line py-14">
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-line">
           <div className="space-y-2 max-w-sm">
-            <a href="#top" className="text-lg font-bold tracking-tight text-ink">
+            <a
+              href="/"
+              onClick={(e) => handleClick(e, '/')}
+              className="text-lg font-bold tracking-tight text-ink"
+            >
               Indexing Intelligence
             </a>
             <p className="text-sm text-ink-secondary leading-relaxed">
@@ -12,22 +41,20 @@ export function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-3 text-sm font-medium text-ink-secondary">
-            <a href="#checker" className="hover:text-ink transition-colors whitespace-nowrap">
-              Checker
-            </a>
-            <a href="#use-cases" className="hover:text-ink transition-colors whitespace-nowrap">
-              Use Cases
-            </a>
-            <a href="#how-it-works" className="hover:text-ink transition-colors whitespace-nowrap">
-              How It Works
-            </a>
-            <a href="#features" className="hover:text-ink transition-colors whitespace-nowrap">
-              Features
-            </a>
-            <a href="#faq" className="hover:text-ink transition-colors whitespace-nowrap">
-              FAQ
-            </a>
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap gap-x-7 gap-y-3 text-sm font-medium text-ink-secondary"
+          >
+            {FOOTER_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.hash ? `/${link.hash}` : link.path}
+                onClick={(e) => handleClick(e, link.path, link.hash)}
+                className="hover:text-ink transition-colors whitespace-nowrap"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
         </div>
 

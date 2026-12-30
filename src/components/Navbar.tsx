@@ -1,27 +1,46 @@
-import { useState } from 'react';
+import { useState, MouseEvent } from 'react';
 import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
+  currentPath: string;
+  onNavigate: (path: string, hash?: string) => void;
   onJumpToChecker: () => void;
 }
 
-const NAV_LINKS = [
-  { label: 'Checker', href: '#checker' },
-  { label: 'Use Cases', href: '#use-cases' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Features', href: '#features' },
-  { label: 'FAQ', href: '#faq' },
+const NAV_ITEMS = [
+  { label: 'Checker', path: '/', hash: '#checker' },
+  { label: 'Use Cases', path: '/', hash: '#use-cases' },
+  { label: 'Features', path: '/', hash: '#features' },
+  { label: 'Customer Reviews', path: '/customer-reviews/' },
+  { label: 'Blog', path: '/blog/' },
 ];
 
-export function Navbar({ onJumpToChecker }: NavbarProps) {
+export function Navbar({ currentPath, onNavigate, onJumpToChecker }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    path: string,
+    hash?: string
+  ) => {
+    event.preventDefault();
+    setMobileOpen(false);
+    onNavigate(path, hash);
+  };
+
+  const isActive = (path: string, hash?: string) => {
+    if (hash) return false;
+    if (path === '/blog/') return currentPath.startsWith('/blog');
+    return currentPath === path;
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-line">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text element wordmark */}
         <a
-          href="#top"
+          href="/"
+          onClick={(e) => handleLinkClick(e, '/')}
           className="text-base md:text-lg font-bold tracking-tight text-ink whitespace-nowrap shrink-0"
         >
           Indexing Intelligence
@@ -30,17 +49,26 @@ export function Navbar({ onJumpToChecker }: NavbarProps) {
         {/* Zone 2: Concise single-line navigation links */}
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-ink-secondary"
+          className="hidden md:flex items-center gap-6 text-sm font-medium text-ink-secondary"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="hover:text-ink transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:border-ink"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const href = item.hash ? `/${item.hash}` : item.path;
+            const active = isActive(item.path, item.hash);
+            return (
+              <a
+                key={item.label}
+                href={href}
+                onClick={(e) => handleLinkClick(e, item.path, item.hash)}
+                className={`transition-colors duration-150 whitespace-nowrap shrink-0 py-1 border-b ${
+                  active
+                    ? 'text-ink border-ink'
+                    : 'border-transparent hover:text-ink hover:border-ink'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Single primary action */}
@@ -69,16 +97,22 @@ export function Navbar({ onJumpToChecker }: NavbarProps) {
       {mobileOpen && (
         <div className="md:hidden border-t border-line bg-surface px-6 py-4">
           <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="py-2.5 text-sm font-medium text-ink-secondary hover:text-ink border-b border-line/60 last:border-b-0"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const href = item.hash ? `/${item.hash}` : item.path;
+              const active = isActive(item.path, item.hash);
+              return (
+                <a
+                  key={item.label}
+                  href={href}
+                  onClick={(e) => handleLinkClick(e, item.path, item.hash)}
+                  className={`py-2.5 text-sm font-medium border-b border-line/60 last:border-b-0 ${
+                    active ? 'text-accent' : 'text-ink-secondary hover:text-ink'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
             <button
               type="button"
               onClick={() => {
