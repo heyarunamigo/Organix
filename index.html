@@ -3,23 +3,147 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Indexing Intelligence — Bulk Google Index Checker</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <title>Indexing Intelligence – Bulk Google Index Checker</title>
     <meta
       name="description"
-      content="Free Bulk Google Index Checker and SEO analysis tool. Inspect up to 2,000 URLs via the official Google Search Console API, parse XML sitemaps, and export actionable CSV reports."
+      content="Inspect up to 2,000 URLs at once via the official Google Search Console API. Parse XML sitemaps, run live site: checks, and export clean CSV reports."
     />
-    <meta property="og:title" content="Indexing Intelligence — Bulk Google Index Checker" />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+
+    <!-- OpenGraph Social Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Indexing Intelligence" />
+    <meta property="og:title" content="Indexing Intelligence – Bulk Google Index Checker" />
     <meta
       property="og:description"
-      content="Check Google indexing status for up to 2,000 URLs at once with Search Console API diagnostics, XML sitemap parsing, and CSV exports."
+      content="Inspect up to 2,000 URLs at once via the official Google Search Console API. Parse XML sitemaps, run live site: checks, and export clean CSV reports."
     />
-    <meta property="og:type" content="website" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Indexing Intelligence – Bulk Google Index Checker" />
+    <meta
+      name="twitter:description"
+      content="Inspect up to 2,000 URLs at once via the official Google Search Console API. Parse XML sitemaps, run live site: checks, and export clean CSV reports."
+    />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured Data: WebApplication -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Indexing Intelligence",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "description": "Free bulk Google index checker that verifies up to 2,000 URLs per batch using the read-only Google Search Console URL Inspection API, XML sitemap parsing, live site: search verification, and CSV export.",
+        "featureList": [
+          "Bulk URL inspection up to 2,000 URLs per batch",
+          "Official read-only Google Search Console URL Inspection API integration",
+          "XML sitemap and sitemap index parsing",
+          "Live Google site: verification per URL",
+          "Status filtering for Indexed, Crawled not indexed, Noindex, Redirects, and Robots blocks",
+          "Spreadsheet-ready 6-column CSV export"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <!-- Structured Data: HowTo -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to check Google indexing status in bulk",
+        "description": "Inspect up to 2,000 URLs for Google indexing status using Indexing Intelligence.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Import URLs or pull an XML sitemap",
+            "text": "Paste up to 2,000 URLs line by line, or enter an XML sitemap URL to extract every location tag automatically."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Inspect live Search Console status in batches",
+            "text": "Run batched inspections via the Google Search Console URL Inspection API and verify disputed URLs with a live site: check."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Filter exclusions and export actionable CSVs",
+            "text": "Filter URLs by verdict and download a structured CSV containing URL, status, recommended action, last crawl date, coverage, and mobile usability."
+          }
+        ]
+      }
+    </script>
+
+    <!-- Structured Data: FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How accurate is the indexing status returned by Indexing Intelligence?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When your Google Search Console property is connected via the read-only service account, results come directly from Google's official URL Inspection API with the exact verdict, indexing state, and last crawl date shown inside Search Console."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do I need to add the service account email as a Viewer in Google Search Console?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google Search Console only exposes URL Inspection API data to verified users on a property. Adding the service account with Viewer (read-only) permission lets the tool fetch indexing verdicts without any write or edit access."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my Search Console data private and read-only?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The integration uses only the searchconsole.readonly scope and cannot edit sitemaps, change settings, or modify users. You can revoke access anytime inside Search Console Settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I load a sitemap index file like sitemap_index.xml?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Entering a sitemap index URL parses and lists each child sitemap so you can inspect targeted sections such as blog posts, product pages, or localized directories."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are there daily limits on the Google URL Inspection API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google enforces a standard daily quota of 2,000 URL inspections per Search Console property (600 requests per minute), matching the batch cap in Indexing Intelligence."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
